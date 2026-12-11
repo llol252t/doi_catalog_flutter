@@ -19,8 +19,7 @@ class ArticleApiClient {
         'cursor': cursor ?? '*',
       },
     );
-    return WorksResponseDto.fromJson(response);
-
+    return WorksResponseDto.fromJson(json);
   }
 
   Future<WorkResponseDto> getWork(String doi) async {

@@ -34,7 +34,10 @@ class ArticleDetailScreen extends StatelessWidget {
               ArticleDetailError(:final exception) => Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(exception.localizedMessage(l10n), textAlign: TextAlign.center),
+                  Text(
+                    exception.localizedMessage(l10n),
+                    textAlign: TextAlign.center,
+                  ),
                   const SizedBox(height: 12),
                   FilledButton(
                     onPressed: () =>

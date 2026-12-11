@@ -2,7 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'issued_dto.g.dart';
 
-@JsonSerializable()
+@JsonSerializable(checked: true)
 class IssuedDto {
   @JsonKey(name: 'date-parts', fromJson: _parseDateParts)
   final List<List<int>>? dateParts;

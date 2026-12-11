@@ -6,20 +6,40 @@ part of 'article_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-ArticleDto _$ArticleDtoFromJson(Map<String, dynamic> json) => ArticleDto(
-  doi: json['DOI'] as String?,
-  title: (json['title'] as List<dynamic>?)?.map((e) => e as String).toList(),
-  author: (json['author'] as List<dynamic>?)
-      ?.map((e) => AuthorDto.fromJson(e as Map<String, dynamic>))
-      .toList(),
-  issued: json['issued'] == null
-      ? null
-      : IssuedDto.fromJson(json['issued'] as Map<String, dynamic>),
-  containerTitle: (json['container-title'] as List<dynamic>?)
-      ?.map((e) => e as String)
-      .toList(),
-  type: json['type'] as String?,
-  abstractText: json['abstract'] as String?,
+ArticleDto _$ArticleDtoFromJson(Map<String, dynamic> json) => $checkedCreate(
+  'ArticleDto',
+  json,
+  ($checkedConvert) {
+    final val = ArticleDto(
+      doi: $checkedConvert('DOI', (v) => v as String?),
+      title: $checkedConvert(
+        'title',
+        (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+      ),
+      author: $checkedConvert(
+        'author',
+        (v) => (v as List<dynamic>?)
+            ?.map((e) => AuthorDto.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      issued: $checkedConvert(
+        'issued',
+        (v) => v == null ? null : IssuedDto.fromJson(v as Map<String, dynamic>),
+      ),
+      containerTitle: $checkedConvert(
+        'container-title',
+        (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+      ),
+      type: $checkedConvert('type', (v) => v as String?),
+      abstractText: $checkedConvert('abstract', (v) => v as String?),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'doi': 'DOI',
+    'containerTitle': 'container-title',
+    'abstractText': 'abstract',
+  },
 );
 
 Map<String, dynamic> _$ArticleDtoToJson(ArticleDto instance) =>

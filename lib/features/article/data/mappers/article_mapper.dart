@@ -6,10 +6,11 @@ extension ArticleDtoMapper on ArticleDto {
     return ArticleModel(
       doi: doi ?? '',
       title: _cleanText(title?.firstOrNull),
-      authors: author
-          ?.map((a) => '${a.given ?? ''} ${a.family ?? ''}'.trim())
-          .where((name) => name.isNotEmpty)
-          .toList() ??
+      authors:
+          author
+              ?.map((a) => '${a.given ?? ''} ${a.family ?? ''}'.trim())
+              .where((name) => name.isNotEmpty)
+              .toList() ??
           [],
       year: issued?.dateParts?.firstOrNull?.firstOrNull ?? 0,
       journal: _cleanText(containerTitle?.firstOrNull),

@@ -200,7 +200,10 @@ class _LoadMoreFooter extends StatelessWidget {
           : Column(
               children: [
                 if (error != null)
-                  Text(error.localizedMessage(l10n), textAlign: TextAlign.center),
+                  Text(
+                    error.localizedMessage(l10n),
+                    textAlign: TextAlign.center,
+                  ),
                 OutlinedButton(
                   onPressed: context.read<ArticleListCubit>().loadMore,
                   child: Text(error == null ? l10n.loadMore : l10n.retry),

@@ -7,10 +7,16 @@ part of 'work_response_dto.dart';
 // **************************************************************************
 
 WorkResponseDto _$WorkResponseDtoFromJson(Map<String, dynamic> json) =>
-    WorkResponseDto(
-      status: json['status'] as String,
-      message: ArticleDto.fromJson(json['message'] as Map<String, dynamic>),
-    );
+    $checkedCreate('WorkResponseDto', json, ($checkedConvert) {
+      final val = WorkResponseDto(
+        status: $checkedConvert('status', (v) => v as String),
+        message: $checkedConvert(
+          'message',
+          (v) => ArticleDto.fromJson(v as Map<String, dynamic>),
+        ),
+      );
+      return val;
+    });
 
 Map<String, dynamic> _$WorkResponseDtoToJson(WorkResponseDto instance) =>
     <String, dynamic>{'status': instance.status, 'message': instance.message};

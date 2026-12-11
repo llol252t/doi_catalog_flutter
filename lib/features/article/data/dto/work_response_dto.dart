@@ -1,9 +1,10 @@
 import 'package:json_annotation/json_annotation.dart';
+
 import 'article_dto.dart';
 
 part 'work_response_dto.g.dart';
 
-@JsonSerializable()
+@JsonSerializable(checked: true)
 class WorkResponseDto {
   final String status;
   final ArticleDto message;

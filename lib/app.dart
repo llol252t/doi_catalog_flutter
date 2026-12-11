@@ -17,30 +17,28 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final apiClient = ArticleApiClient(DioClient.create());
-    final dataSource = NetworkArticleDataSource(apiClient);
-    final repository = ArticleRepository(dataSource);
-
     return MultiBlocProvider(
       providers: [
-        RepositoryProvider<IArticleRepository>.value(
-          value: repository,
+        RepositoryProvider<IArticleRepository>(
+          create: (_) {
+            final apiClient = ArticleApiClient(DioClient.create());
+            final dataSource = NetworkArticleDataSource(apiClient);
+            return ArticleRepository(dataSource);
+          },
         ),
 
-        BlocProvider<ThemeCubit>(
-          create: (context) => ThemeCubit(),
-        ),
+        BlocProvider<ThemeCubit>(create: (context) => ThemeCubit()),
 
         BlocProvider<ArticleListCubit>(
-          create: (context) => ArticleListCubit(repository)..search(),
+          create: (context) =>
+              ArticleListCubit(context.read<IArticleRepository>())..search(),
         ),
-
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, themeMode) {
           return MaterialApp.router(
             onGenerateTitle: (context) =>
-            AppLocalizations.of(context)!.appTitle,
+                AppLocalizations.of(context)!.appTitle,
             theme: AppTheme.light(),
             darkTheme: AppTheme.dark(),
             themeMode: themeMode,

@@ -7,12 +7,29 @@ part of 'works_message_dto.dart';
 // **************************************************************************
 
 WorksMessageDto _$WorksMessageDtoFromJson(Map<String, dynamic> json) =>
-    WorksMessageDto(
-      totalResults: (json['total-results'] as num).toInt(),
-      items: (json['items'] as List<dynamic>)
-          .map((e) => ArticleDto.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      nextCursor: json['next-cursor'] as String?,
+    $checkedCreate(
+      'WorksMessageDto',
+      json,
+      ($checkedConvert) {
+        final val = WorksMessageDto(
+          totalResults: $checkedConvert(
+            'total-results',
+            (v) => (v as num).toInt(),
+          ),
+          items: $checkedConvert(
+            'items',
+            (v) => (v as List<dynamic>)
+                .map((e) => ArticleDto.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          nextCursor: $checkedConvert('next-cursor', (v) => v as String?),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'totalResults': 'total-results',
+        'nextCursor': 'next-cursor',
+      },
     );
 
 Map<String, dynamic> _$WorksMessageDtoToJson(WorksMessageDto instance) =>

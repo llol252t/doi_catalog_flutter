@@ -13,12 +13,12 @@ final class NetworkArticleDataSource implements IArticleDataSource {
   final ArticleApiClient _api;
 
   @override
-  Future<WorkResponseDto> getWork(String doi) => _guard(() => _api.getWork(doi));
+  Future<WorkResponseDto> getWork(String doi) =>
+      _guard(() => _api.getWork(doi));
 
   @override
   Future<WorksResponseDto> getWorks({String query = '', String? cursor}) =>
       _guard(() => _api.getWorks(query: query, cursor: cursor));
-
 
   /// await внутри try обязателен: без него ошибка Future пройдёт мимо catch.
   Future<T> _guard<T>(Future<T> Function() request) async {
@@ -40,12 +40,12 @@ final class NetworkArticleDataSource implements IArticleDataSource {
     DioExceptionType.receiveTimeout ||
     DioExceptionType.transformTimeout => const TimeoutLoadException(),
     DioExceptionType.badResponse when error.response?.statusCode == 404 =>
-    const NotFoundException(),
+      const NotFoundException(),
     DioExceptionType.badResponse => ServerException(error.response?.statusCode),
-  // Оборванный или испорченный JSON dio отдаёт как unknown с
-  // FormatException внутри.
+    // Оборванный или испорченный JSON dio отдаёт как unknown с
+    // FormatException внутри.
     DioExceptionType.unknown when error.error is FormatException =>
-    const BadResponseException(),
+      const BadResponseException(),
     DioExceptionType.connectionError ||
     DioExceptionType.badCertificate ||
     DioExceptionType.cancel ||

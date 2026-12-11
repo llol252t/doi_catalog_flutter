@@ -1,10 +1,11 @@
 import 'package:json_annotation/json_annotation.dart';
+
 import 'author_dto.dart';
 import 'issued_dto.dart';
 
 part 'article_dto.g.dart';
 
-@JsonSerializable()
+@JsonSerializable(checked: true)
 class ArticleDto {
   @JsonKey(name: 'DOI')
   final String? doi;

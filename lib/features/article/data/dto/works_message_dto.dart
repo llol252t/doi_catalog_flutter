@@ -1,9 +1,10 @@
 import 'package:json_annotation/json_annotation.dart';
+
 import 'article_dto.dart';
 
 part 'works_message_dto.g.dart';
 
-@JsonSerializable()
+@JsonSerializable(checked: true)
 class WorksMessageDto {
   @JsonKey(name: 'total-results')
   final int totalResults;

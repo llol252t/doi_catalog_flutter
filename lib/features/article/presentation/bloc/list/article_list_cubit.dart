@@ -9,16 +9,15 @@ import 'article_list_state.dart';
 class ArticleListCubit extends Cubit<ArticleListState> {
   final IArticleRepository _repository;
 
-  String _lastQuery = '';
   Timer? _debounce;
   int _searchGeneration = 0;
   ArticleListLoaded? _unfilteredArticles;
 
-  ArticleListCubit(this._repository) : super(const ArticleListLoading());
+  ArticleListCubit(this._repository)
+    : super(const ArticleListLoading(query: ''));
 
   void search([String query = '']) {
     final normalizedQuery = query.trim();
-    _lastQuery = normalizedQuery;
     _debounce?.cancel();
     final generation = ++_searchGeneration;
     final cached = _unfilteredArticles;
@@ -27,7 +26,7 @@ class ArticleListCubit extends Cubit<ArticleListState> {
       return;
     }
 
-    emit(const ArticleListLoading());
+    emit(ArticleListLoading(query: normalizedQuery));
     _debounce = Timer(
       const Duration(milliseconds: 400),
       () => _fetch(normalizedQuery, generation),
@@ -36,7 +35,7 @@ class ArticleListCubit extends Cubit<ArticleListState> {
 
   Future<void> retry() {
     _debounce?.cancel();
-    return _fetch(_lastQuery, ++_searchGeneration);
+    return _fetch(state.query, ++_searchGeneration);
   }
 
   Future<void> loadMore() async {
@@ -57,7 +56,7 @@ class ArticleListCubit extends Cubit<ArticleListState> {
   }) async {
     emit(
       previous == null
-          ? const ArticleListLoading()
+          ? ArticleListLoading(query: query)
           : ArticleListLoaded(
               previous.articles,
               query: query,
@@ -74,7 +73,7 @@ class ArticleListCubit extends Cubit<ArticleListState> {
       if (isClosed || generation != _searchGeneration) return;
 
       if (previous == null && page.articles.isEmpty) {
-        emit(const ArticleListNotFound());
+        emit(ArticleListNotFound(query: query));
         return;
       }
 
@@ -94,7 +93,7 @@ class ArticleListCubit extends Cubit<ArticleListState> {
 
       emit(
         previous == null
-            ? ArticleListError(exception)
+            ? ArticleListError(exception, query: query)
             : ArticleListLoaded(
                 previous.articles,
                 query: query,

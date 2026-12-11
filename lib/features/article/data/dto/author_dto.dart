@@ -2,10 +2,10 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'author_dto.g.dart';
 
-@JsonSerializable()
+@JsonSerializable(checked: true)
 class AuthorDto {
-  final String? given;    // имя
-  final String? family;   // фамилия
+  final String? given; // имя
+  final String? family; // фамилия
 
   const AuthorDto({this.given, this.family});
 

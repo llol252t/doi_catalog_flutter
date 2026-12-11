@@ -2,23 +2,24 @@ import '../../../../../common/network/load_exception.dart';
 import '../../../domain/article_model.dart';
 
 sealed class ArticleListState {
-  const ArticleListState();
+  const ArticleListState({required this.query});
+
+  final String query;
 }
 
 class ArticleListLoading extends ArticleListState {
-  const ArticleListLoading();
+  const ArticleListLoading({required super.query});
 }
 
 class ArticleListLoaded extends ArticleListState {
   final List<ArticleModel> articles;
-  final String query;
   final String? nextCursor;
   final bool isLoadingMore;
   final LoadException? loadMoreError;
 
   const ArticleListLoaded(
     this.articles, {
-    required this.query,
+    required super.query,
     this.nextCursor,
     this.isLoadingMore = false,
     this.loadMoreError,
@@ -26,10 +27,10 @@ class ArticleListLoaded extends ArticleListState {
 }
 
 class ArticleListNotFound extends ArticleListState {
-  const ArticleListNotFound();
+  const ArticleListNotFound({required super.query});
 }
 
 final class ArticleListError extends ArticleListState {
   final LoadException exception;
-  const ArticleListError(this.exception);
+  const ArticleListError(this.exception, {required super.query});
 }
