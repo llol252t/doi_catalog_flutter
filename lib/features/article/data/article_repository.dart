@@ -9,9 +9,12 @@ class ArticleRepository implements IArticleRepository {
   ArticleRepository(this.remote, this.local);
   final IArticleDataSource remote;
   final ILocalArticleDataSource local;
+  int _catalogRequest = 0;
 
   @override
   Future<ArticlePage> getArticles({String query = '', String? cursor}) async {
+    if (query.isEmpty && cursor == null) _catalogRequest++;
+    final catalogRequest = _catalogRequest;
     try {
       final message = (await remote.getWorks(
         query: query,
@@ -19,13 +22,15 @@ class ArticleRepository implements IArticleRepository {
       )).message;
       final articles = message.items.map((dto) => dto.toModel()).toList();
       final next = message.nextCursor;
-      await local.savePage(query, cursor, articles);
-      if (cursor != null) {
-        final previous = await local.readPage(query, null) ?? [];
-        final combined = {
-          for (final a in [...previous, ...articles]) a.doi: a,
-        };
-        await local.savePage(query, null, combined.values.toList());
+      if (query.isEmpty && catalogRequest == _catalogRequest) {
+        final previous = cursor == null ? null : await local.readCatalog();
+        if (catalogRequest == _catalogRequest) {
+          final combined = {
+            for (final article in [...?previous, ...articles])
+              article.doi: article,
+          };
+          await local.saveCatalog(combined.values.toList());
+        }
       }
       return (
         articles: articles,
@@ -41,7 +46,8 @@ class ArticleRepository implements IArticleRepository {
       if (error is! NoConnectionException && error is! TimeoutLoadException) {
         rethrow;
       }
-      final cached = await local.readPage(query, cursor);
+      if (query.isNotEmpty || cursor != null) rethrow;
+      final cached = await local.readCatalog();
       if (cached == null || cached.isEmpty) rethrow;
       return (articles: cached, fromCache: true, nextCursor: null);
     }

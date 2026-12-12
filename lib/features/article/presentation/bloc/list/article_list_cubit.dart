@@ -84,7 +84,9 @@ class ArticleListCubit extends Cubit<ArticleListState> {
         fromCache: page.fromCache,
         nextCursor: page.nextCursor,
       );
-      if (query.isEmpty) _unfilteredArticles = loaded;
+      if (query.isEmpty) {
+        _unfilteredArticles = loaded.fromCache ? null : loaded;
+      }
       emit(loaded);
     } catch (error, stackTrace) {
       if (isClosed || generation != _searchGeneration) return;

@@ -10,6 +10,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final settings = await SettingsStorage.open();
   final local = LocalArticleDataSource();
+  await local.removeLegacyPages();
   final favorites = FavoritesRepository(local);
 
   runApp(

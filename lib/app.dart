@@ -15,7 +15,7 @@ import 'l10n/app_localizations.dart';
 import 'common/settings/settings_storage.dart';
 import 'features/article/data/data_sources/local_article_data_source.dart';
 import 'features/article/domain/article_model.dart';
-import 'features/article/data/favorites_repository.dart';
+import 'features/article/domain/i_favorites_repository.dart';
 import 'features/article/presentation/favorites/favorites_cubit.dart';
 
 class MyApp extends StatelessWidget {
@@ -28,7 +28,7 @@ class MyApp extends StatelessWidget {
   });
   final SettingsStorage settings;
   final ILocalArticleDataSource local;
-  final FavoritesRepository favorites;
+  final IFavoritesRepository favorites;
   final List<ArticleModel> initial;
 
   @override

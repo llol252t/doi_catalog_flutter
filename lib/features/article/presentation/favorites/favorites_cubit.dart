@@ -2,11 +2,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common/platform/export_result.dart';
 import '../../domain/article_model.dart';
-import '../../data/favorites_repository.dart';
+import '../../domain/i_favorites_repository.dart';
 
 class FavoritesCubit extends Cubit<List<ArticleModel>> {
   FavoritesCubit(this.repository, List<ArticleModel> initial) : super(initial);
-  final FavoritesRepository repository;
+  final IFavoritesRepository repository;
   Future<void> _pending = Future.value();
   Future<void> toggle(ArticleModel article) {
     final operation = _pending.then((_) async {

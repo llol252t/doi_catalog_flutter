@@ -94,7 +94,17 @@ class _ArticleListScreenState extends State<ArticleListScreen> {
               _ => false,
             },
           ))
-            Text(l10n.cached),
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              children: [
+                Text(l10n.cached),
+                TextButton(
+                  onPressed: context.read<ArticleListCubit>().retry,
+                  child: Text(l10n.retry),
+                ),
+              ],
+            ),
           Expanded(
             child: BlocBuilder<ArticleListCubit, ArticleListState>(
               builder: (context, state) {

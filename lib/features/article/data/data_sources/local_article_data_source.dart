@@ -6,8 +6,8 @@ import '../../domain/article_model.dart';
 import '../dto/stored_article_dto.dart';
 
 abstract interface class ILocalArticleDataSource {
-  Future<List<ArticleModel>?> readPage(String query, String? cursor);
-  Future<void> savePage(String query, String? cursor, List<ArticleModel> items);
+  Future<List<ArticleModel>?> readCatalog();
+  Future<void> saveCatalog(List<ArticleModel> items);
   Future<List<ArticleModel>> readFavorites();
   Future<void> saveFavorites(List<ArticleModel> items);
   Future<ArticleModel?> readDetail(String doi);
@@ -17,8 +17,17 @@ abstract interface class ILocalArticleDataSource {
 class LocalArticleDataSource implements ILocalArticleDataSource {
   final _prefs = SharedPreferencesAsync();
   static const _favorites = 'articles.favorites.v1';
-  String _page(String query, String? cursor) =>
-      'articles.page.v1.${jsonEncode([query, cursor])}';
+  static const _pagePrefix = 'articles.page.v1.';
+  static const _catalog = '${_pagePrefix}["",null]';
+
+  Future<void> removeLegacyPages() async {
+    final keys = await _prefs.getKeys();
+    final obsolete = keys
+        .where((key) => key.startsWith(_pagePrefix) && key != _catalog)
+        .toSet();
+    if (obsolete.isNotEmpty) await _prefs.clear(allowList: obsolete);
+  }
+
   String _detail(String doi) => 'articles.detail.v1.$doi';
 
   Future<List<ArticleModel>?> _read(String key) async {
@@ -41,14 +50,11 @@ class LocalArticleDataSource implements ILocalArticleDataSource {
     jsonEncode(items.map(StoredArticleDto.fromModel).toList()),
   );
   @override
-  Future<List<ArticleModel>?> readPage(String query, String? cursor) =>
-      _read(_page(query, cursor));
+  Future<List<ArticleModel>?> readCatalog() => _read(_catalog);
+
   @override
-  Future<void> savePage(
-    String query,
-    String? cursor,
-    List<ArticleModel> items,
-  ) => _write(_page(query, cursor), items);
+  Future<void> saveCatalog(List<ArticleModel> items) => _write(_catalog, items);
+
   @override
   Future<List<ArticleModel>> readFavorites() async =>
       await _read(_favorites) ?? [];
