@@ -1,17 +1,24 @@
-# doi_catalog_flutter
+# Каталог научных статей
 
-A new Flutter project.
+Flutter-приложение для поиска научных публикаций в Crossref. Каталог загружает до 20 записей за запрос. Кнопка «Загрузить ещё» добавляет следующую страницу по курсору. Карточка сразу показывает сведения из списка и запрашивает подробности по DOI.
 
-## Getting Started
+Данные поступают из [Crossref REST API](https://api.crossref.org). Dio отправляет HTTP-запросы, `json_serializable` преобразует JSON в DTO, а репозиторий преобразует DTO в модели статей. Экраны получают состояния загрузки, результатов и ошибок через Cubit. Сетевой запрос можно повторить. Интерфейс и сообщения об ошибках доступны на русском и английском языках.
 
-This project is a starting point for a Flutter application.
+Для загрузки статей нужен интернет. Загруженный каталог хранится в памяти до закрытия приложения.
 
-A few resources to get you started if this is your first Flutter project:
+## Запуск
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Выполни команды из корня Flutter-проекта. Сначала установи зависимости и проверь доступные устройства:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter devices
+```
+
+| Платформа | Команда |
+| --- | --- |
+| Web (Chrome) | `flutter run -d chrome` |
+| Android | `flutter run -d <идентификатор устройства>` |
+| macOS | `flutter run -d macos` |
+
+Перед отправкой изменений проверь код командой `flutter analyze` и запусти приложение на одной из платформ.
