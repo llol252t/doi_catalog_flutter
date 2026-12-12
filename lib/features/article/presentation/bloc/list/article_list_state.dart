@@ -14,6 +14,7 @@ class ArticleListLoading extends ArticleListState {
 class ArticleListLoaded extends ArticleListState {
   final List<ArticleModel> articles;
   final String? nextCursor;
+  final bool fromCache;
   final bool isLoadingMore;
   final LoadException? loadMoreError;
 
@@ -21,6 +22,7 @@ class ArticleListLoaded extends ArticleListState {
     this.articles, {
     required super.query,
     this.nextCursor,
+    this.fromCache = false,
     this.isLoadingMore = false,
     this.loadMoreError,
   });

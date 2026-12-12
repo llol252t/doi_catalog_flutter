@@ -22,7 +22,7 @@ class ArticleDetailCubit extends Cubit<ArticleDetailState> {
       if (article == null) {
         emit(const ArticleDetailNotFound());
       } else {
-        emit(ArticleDetailLoaded(article));
+        emit(ArticleDetailLoaded(article.article, article.fromCache));
       }
     } on LoadException catch (e) {
       if (isClosed) return;

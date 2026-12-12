@@ -21,5 +21,18 @@
       }
     }
   },
-  "invalidServerResponse": "Could not read the server response"
+  "invalidServerResponse": "Could not read the server response",
+  "favorites": "Favorites",
+  "emptyFavorites": "No favorites yet",
+  "exportFavorites": "Export favorites",
+  "savedFile": "Saved to",
+  "downloaded": "Download started",
+  "unsupportedExport": "Export unavailable on this platform",
+  "exportError": "Could not export favorites",
+  "storageFailure": "Could not save changes",
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites",
+  "cached": "Showing saved data",
+  "selectArticle": "Select an article",
+  "language": "Language"
 }

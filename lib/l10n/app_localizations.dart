@@ -187,6 +187,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not read the server response'**
   String get invalidServerResponse;
+
+  /// No description provided for @favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favorites;
+
+  /// No description provided for @emptyFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get emptyFavorites;
+
+  /// No description provided for @exportFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Export favorites'**
+  String get exportFavorites;
+
+  /// No description provided for @savedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to'**
+  String get savedFile;
+
+  /// No description provided for @downloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Download started'**
+  String get downloaded;
+
+  /// No description provided for @unsupportedExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export unavailable on this platform'**
+  String get unsupportedExport;
+
+  /// No description provided for @exportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export favorites'**
+  String get exportError;
+
+  /// No description provided for @storageFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save changes'**
+  String get storageFailure;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get removeFavorite;
+
+  /// No description provided for @cached.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing saved data'**
+  String get cached;
+
+  /// No description provided for @selectArticle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an article'**
+  String get selectArticle;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
 }
 
 class _AppLocalizationsDelegate

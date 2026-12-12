@@ -60,6 +60,7 @@ class ArticleListCubit extends Cubit<ArticleListState> {
           : ArticleListLoaded(
               previous.articles,
               query: query,
+              fromCache: previous.fromCache,
               nextCursor: previous.nextCursor,
               isLoadingMore: true,
             ),
@@ -80,6 +81,7 @@ class ArticleListCubit extends Cubit<ArticleListState> {
       final loaded = ArticleListLoaded(
         [if (previous != null) ...previous.articles, ...page.articles],
         query: query,
+        fromCache: page.fromCache,
         nextCursor: page.nextCursor,
       );
       if (query.isEmpty) _unfilteredArticles = loaded;
@@ -97,6 +99,7 @@ class ArticleListCubit extends Cubit<ArticleListState> {
             : ArticleListLoaded(
                 previous.articles,
                 query: query,
+                fromCache: previous.fromCache,
                 nextCursor: previous.nextCursor,
                 loadMoreError: exception,
               ),

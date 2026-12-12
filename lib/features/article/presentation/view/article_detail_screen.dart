@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/load_exception_localization.dart';
 import '../../domain/article_model.dart';
+import '../favorites/favorites_screen.dart';
 import '../../domain/i_article_repository.dart';
 import '../bloc/detail/article_detail_cubit.dart';
 import '../bloc/detail/article_detail_state.dart';
@@ -21,7 +22,21 @@ class ArticleDetailScreen extends StatelessWidget {
       create: (context) =>
           ArticleDetailCubit(context.read<IArticleRepository>())..load(doi),
       child: Scaffold(
-        appBar: AppBar(title: Text(l10n.articleTitle)),
+        appBar: AppBar(
+          title: Text(l10n.articleTitle),
+          actions: [
+            BlocBuilder<ArticleDetailCubit, ArticleDetailState>(
+              builder: (context, state) {
+                final item = state is ArticleDetailLoaded
+                    ? state.article
+                    : preview;
+                return item == null
+                    ? const SizedBox.shrink()
+                    : FavoriteButton(item);
+              },
+            ),
+          ],
+        ),
         body: BlocBuilder<ArticleDetailCubit, ArticleDetailState>(
           builder: (context, state) {
             final article = switch (state) {
@@ -46,7 +61,8 @@ class ArticleDetailScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              ArticleDetailLoaded() => null,
+              ArticleDetailLoaded(:final fromCache) =>
+                fromCache ? Text(l10n.cached) : null,
             };
 
             if (article == null) {

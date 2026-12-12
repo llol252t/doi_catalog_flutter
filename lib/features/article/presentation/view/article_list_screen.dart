@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/load_exception_localization.dart';
 import '../../../../common/theme/theme_cubit.dart';
+import '../../../../common/settings/settings_storage.dart';
 import '../bloc/list/article_list_cubit.dart';
 import '../bloc/list/article_list_state.dart';
 
@@ -21,7 +22,9 @@ class _ArticleListScreenState extends State<ArticleListScreen> {
   @override
   void initState() {
     super.initState();
-    _searchController = TextEditingController();
+    _searchController = TextEditingController(
+      text: context.read<ArticleListCubit>().state.query,
+    );
   }
 
   @override
@@ -37,6 +40,20 @@ class _ArticleListScreenState extends State<ArticleListScreen> {
       appBar: AppBar(
         title: Text(l10n.articlesTitle),
         actions: [
+          IconButton(
+            tooltip: l10n.favorites,
+            icon: const Icon(Icons.star_outline),
+            onPressed: () => context.pushNamed('favorites'),
+          ),
+          PopupMenuButton<Locale>(
+            tooltip: l10n.language,
+            icon: const Icon(Icons.language),
+            onSelected: context.read<LocaleCubit>().select,
+            itemBuilder: (_) => const [
+              PopupMenuItem(value: Locale('ru'), child: Text('Русский')),
+              PopupMenuItem(value: Locale('en'), child: Text('English')),
+            ],
+          ),
           IconButton(
             icon: const Icon(Icons.brightness_6),
             onPressed: () => context.read<ThemeCubit>().toggle(),
@@ -71,6 +88,13 @@ class _ArticleListScreenState extends State<ArticleListScreen> {
               ),
             ),
           ),
+          if (context.select(
+            (ArticleListCubit cubit) => switch (cubit.state) {
+              ArticleListLoaded(:final fromCache) => fromCache,
+              _ => false,
+            },
+          ))
+            Text(l10n.cached),
           Expanded(
             child: BlocBuilder<ArticleListCubit, ArticleListState>(
               builder: (context, state) {
@@ -79,6 +103,7 @@ class _ArticleListScreenState extends State<ArticleListScreen> {
                     child: CircularProgressIndicator(),
                   ),
                   ArticleListLoaded loaded => ListView.builder(
+                    key: PageStorageKey(loaded.query),
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     itemCount:
                         loaded.articles.length +
@@ -91,11 +116,14 @@ class _ArticleListScreenState extends State<ArticleListScreen> {
                       return Card(
                         margin: const EdgeInsets.only(bottom: 12),
                         child: InkWell(
-                          onTap: () => context.pushNamed(
-                            'detail',
-                            queryParameters: {'doi': article.doi},
-                            extra: article,
-                          ),
+                          onTap: () =>
+                              (MediaQuery.sizeOf(context).width >= 840
+                              ? context.goNamed
+                              : context.pushNamed)(
+                                'detail',
+                                queryParameters: {'doi': article.doi},
+                                extra: article,
+                              ),
                           child: Padding(
                             padding: const EdgeInsets.all(16),
                             child: Column(
