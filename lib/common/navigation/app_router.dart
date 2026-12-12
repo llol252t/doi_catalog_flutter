@@ -17,7 +17,7 @@ class AppRouter {
             children: [
               const Expanded(child: ArticleListScreen()),
               const VerticalDivider(width: 1),
-              Expanded(child: child),
+              Expanded(child: ScaffoldMessenger(child: child)),
             ],
           );
         },
