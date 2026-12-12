@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'app_colors.dart';
 
 class AppTheme {
@@ -32,10 +33,18 @@ class AppTheme {
 
   static TextTheme _textTheme(Color color) {
     return TextTheme(
-      titleMedium: TextStyle(color: color, fontSize: 16, fontWeight: FontWeight.w500),
+      titleMedium: TextStyle(
+        color: color,
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+      ),
       bodySmall: TextStyle(color: color, fontSize: 12),
       labelMedium: TextStyle(color: color, fontSize: 12),
-      headlineSmall: TextStyle(color: color, fontSize: 24, fontWeight: FontWeight.w600),
+      headlineSmall: TextStyle(
+        color: color,
+        fontSize: 24,
+        fontWeight: FontWeight.w600,
+      ),
       labelSmall: TextStyle(color: color, fontSize: 11),
       bodyMedium: TextStyle(color: color, fontSize: 14),
     );

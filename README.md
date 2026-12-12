@@ -1,17 +1,20 @@
-# doi_catalog_flutter
+# Каталог научных статей Crossref
 
-A new Flutter project.
+Каталог ищет научные публикации через Crossref REST API, загружает по 20 результатов и открывает статью по DOI. Звезда в карточке добавляет публикацию в избранное. Из раздела «Избранное» можно скачать записи в JSON или сохранить файл на Android. Приложение показывает результат экспорта.
 
-## Getting Started
+Тема и язык восстанавливаются при запуске. Каталог сохраняет полученные страницы и просмотренные карточки. При таймауте или потере связи сохранённые результаты помечаются плашкой. Если записей для запроса ещё нет, доступна кнопка «Повторить». Избранное доступно без сети.
 
-This project is a starting point for a Flutter application.
+При ширине от 840 логических пикселей список и карточка отображаются рядом. В узком окне карточка открывается отдельным экраном.
 
-A few resources to get you started if this is your first Flutter project:
+## Запуск
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Выполните `flutter pub get` из корня проекта.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Платформа | Команда |
+| --- | --- |
+| Chrome | `flutter run -d chrome --web-port 8080` |
+| Android | `flutter run -d emulator-5554` |
+
+Идентификаторы подключённых устройств показывает `flutter devices`. Для браузера используйте один и тот же адрес и порт, чтобы сохранить доступ к данным предыдущего сеанса.
+
+Для проверки полной перезагрузки без сети соберите веб-приложение с локальными ресурсами командой `flutter build web --no-web-resources-cdn`, затем запустите `python3 -m http.server 8080 --directory build/web`. Откройте каталог онлайн один раз, добавьте статью в избранное и включите Offline в Chrome DevTools. Кэш ресурсов загружает приложение, а репозиторий восстанавливает публикации из локального хранилища.

@@ -133,6 +133,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search'**
   String get searchHint;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get loadMore;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @crossrefConnectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect to Crossref'**
+  String get crossrefConnectionError;
+
+  /// No description provided for @requestTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not respond in time'**
+  String get requestTimeout;
+
+  /// No description provided for @recordNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Record not found'**
+  String get recordNotFound;
+
+  /// No description provided for @crossrefRateLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Crossref received too many requests. Try again shortly'**
+  String get crossrefRateLimit;
+
+  /// No description provided for @serverError.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error'**
+  String get serverError;
+
+  /// No description provided for @serverErrorWithStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error ({statusCode})'**
+  String serverErrorWithStatus(int statusCode);
+
+  /// No description provided for @invalidServerResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the server response'**
+  String get invalidServerResponse;
+
+  /// No description provided for @favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favorites;
+
+  /// No description provided for @emptyFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get emptyFavorites;
+
+  /// No description provided for @exportFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Export favorites'**
+  String get exportFavorites;
+
+  /// No description provided for @savedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to'**
+  String get savedFile;
+
+  /// No description provided for @downloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Download started'**
+  String get downloaded;
+
+  /// No description provided for @unsupportedExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export unavailable on this platform'**
+  String get unsupportedExport;
+
+  /// No description provided for @exportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export favorites'**
+  String get exportError;
+
+  /// No description provided for @storageFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save changes'**
+  String get storageFailure;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get removeFavorite;
+
+  /// No description provided for @cached.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing saved data'**
+  String get cached;
+
+  /// No description provided for @selectArticle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an article'**
+  String get selectArticle;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,4 @@
+import '../../../../../common/network/load_exception.dart';
 import '../../../domain/article_model.dart';
 
 sealed class ArticleDetailState {
@@ -10,9 +11,15 @@ class ArticleDetailLoading extends ArticleDetailState {
 
 class ArticleDetailLoaded extends ArticleDetailState {
   final ArticleModel article;
-  const ArticleDetailLoaded(this.article);
+  final bool fromCache;
+  const ArticleDetailLoaded(this.article, this.fromCache);
 }
 
 class ArticleDetailNotFound extends ArticleDetailState {
   const ArticleDetailNotFound();
+}
+
+class ArticleDetailError extends ArticleDetailState {
+  final LoadException exception;
+  const ArticleDetailError(this.exception);
 }

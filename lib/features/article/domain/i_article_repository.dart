@@ -1,6 +1,14 @@
 import 'article_model.dart';
 
+typedef ArticlePage = ({
+  List<ArticleModel> articles,
+  bool fromCache,
+  String? nextCursor,
+});
+
+typedef ArticleDetail = ({ArticleModel article, bool fromCache});
+
 abstract interface class IArticleRepository {
-  Future<List<ArticleModel>> getArticles({String query = ''});
-  Future<ArticleModel?> getArticleById(String doi);
+  Future<ArticlePage> getArticles({String query = '', String? cursor});
+  Future<ArticleDetail?> getArticleById(String doi);
 }

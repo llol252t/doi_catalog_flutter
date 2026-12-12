@@ -1,4 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../../common/network/load_exception.dart';
 import '../../../domain/i_article_repository.dart';
 import 'article_detail_state.dart';
 
@@ -8,6 +10,11 @@ class ArticleDetailCubit extends Cubit<ArticleDetailState> {
   ArticleDetailCubit(this._repository) : super(const ArticleDetailLoading());
 
   Future<void> load(String doi) async {
+    if (doi.isEmpty) {
+      emit(const ArticleDetailNotFound());
+      return;
+    }
+
     emit(const ArticleDetailLoading());
     try {
       final article = await _repository.getArticleById(doi);
@@ -15,11 +22,14 @@ class ArticleDetailCubit extends Cubit<ArticleDetailState> {
       if (article == null) {
         emit(const ArticleDetailNotFound());
       } else {
-        emit(ArticleDetailLoaded(article));
+        emit(ArticleDetailLoaded(article.article, article.fromCache));
       }
+    } on LoadException catch (e) {
+      if (isClosed) return;
+      emit(ArticleDetailError(e));
     } catch (e) {
       if (isClosed) return;
-      emit(const ArticleDetailNotFound());
+      emit(const ArticleDetailError(BadResponseException()));
     }
   }
 }

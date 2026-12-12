@@ -5,5 +5,34 @@
   "articleTitle": "Article",
   "nothingFound": "Nothing found",
   "articleNotFound": "Article not found",
-  "searchHint": "Search"
+  "searchHint": "Search",
+  "loadMore": "Load more",
+  "retry": "Retry",
+  "crossrefConnectionError": "Could not connect to Crossref",
+  "requestTimeout": "The server did not respond in time",
+  "recordNotFound": "Record not found",
+  "crossrefRateLimit": "Crossref received too many requests. Try again shortly",
+  "serverError": "Server error",
+  "serverErrorWithStatus": "Server error ({statusCode})",
+  "@serverErrorWithStatus": {
+    "placeholders": {
+      "statusCode": {
+        "type": "int"
+      }
+    }
+  },
+  "invalidServerResponse": "Could not read the server response",
+  "favorites": "Favorites",
+  "emptyFavorites": "No favorites yet",
+  "exportFavorites": "Export favorites",
+  "savedFile": "Saved to",
+  "downloaded": "Download started",
+  "unsupportedExport": "Export unavailable on this platform",
+  "exportError": "Could not export favorites",
+  "storageFailure": "Could not save changes",
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites",
+  "cached": "Showing saved data",
+  "selectArticle": "Select an article",
+  "language": "Language"
 }
